@@ -1,0 +1,126 @@
+# 名称
+name: "webapp"
+
+# 模式 release & debug
+mode: "debug"
+
+# jwt配置
+# key 密钥=32位随机
+# time 有效时间=2小时
+jwt:
+  key: ""
+  time: 2
+
+# requery配置
+# secret 状态=true/false
+# key 密钥=32位随机 
+api:
+  secret: true
+  key: ""
+
+# csrf配置
+# secret 状态=true/false
+# key 密钥=32位随机 
+# secure https=true/false
+# maxage 有效时间=0无限 =10秒
+csrf:
+  secret: true
+  key: ""
+  secure: false
+  maxage: 0
+
+# cors配置
+# level 0=无 1=端口 2=主机
+# port 白名单域名=端口
+# white 白名单主机=列表(不包含端口)
+cors:
+  level: 2
+  port: []
+  white: []
+
+# http服务(gin自动)
+http:
+  # 是否启动consul http服务端
+  service: false
+  ip: "127.0.0.1"
+  port: "8822"
+  # 是否启动consul http客户端
+  client: false
+  ip2: "127.0.0.1"  
+  port2: "8822"
+
+# grpc服务
+grpc:
+  # 是否启动consul grpc服务端
+  service: false
+  ip: "127.0.0.1"
+  port: "9922"
+  # 是否启动consul grpc客户端
+  client: false
+  ip2: "127.0.0.1"  
+  port2: "9922"
+
+# mqtt客户端
+mqtt:
+  # 是否启动mqtt
+  service: false
+  ip: "127.0.0.1"
+  port: "1883"
+
+# 临时写数据
+temp:
+  sql: false
+  host: "127.0.0.1"
+
+# 数据库 mysql优先于sqlite
+mysql:
+  #host: ""
+  # host: "127.0.0.1"
+  # port: 3306
+  # database: "om"
+  # username: "root"
+  # password: "123456"
+  # max_idle_conns: 50
+  # max_open_conns: 100
+  
+  #host: ""
+  host: "182.40.104.234"
+  port: 33306
+  database: "om"
+  username: "root"
+  password: "MIEFkcV10STeGpfN"
+  max_idle_conns: 50
+  max_open_conns: 100
+
+shentong:
+  #host: ""
+  host: "182.40.104.233"
+  port: 2003
+  database: "OSRDB"
+  schema: "om"
+  username: "OM"
+  password: "MIEFkcV10STeGpfN"
+  max_idle_conns: 50
+  max_open_conns: 100
+
+sqlite:
+  path: "script/monitoronline.db"
+  max_idle_conn: 50
+  max_open_conn: 100
+
+logins:
+  ip: "https://urbancheckupapi.sxcityservice.cn"
+  port: 20443
+  scope: "user.read"
+  redirect_uri: "http://182.40.104.234:8808/#/login"
+  client_id: "3c8b14c2-a2cf-4f17-8f75-8f022b0d0b01"
+  client_secret: "J5npgkKH4FPuwLJA5Lkgu"
+
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  # host: "10.8.15.55"
+  # port: 30003
+  # password: "D8858848FDB1ECC1625B73F59F21B2EAD6467E367B499F4FD179A5A3270BFD00"
+  db: 0
+

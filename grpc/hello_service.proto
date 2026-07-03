@@ -1,0 +1,49 @@
+syntax = "proto3";
+// 引入http反射
+import "google/api/annotations.proto";
+// 定义包名，用于避免命名冲突，通常与项目结构相关。
+package grpc;
+// 指定 Go 语言生成的代码包路径，确保与项目结构一致。
+option go_package = "webapp/grpc/gen/go";
+
+// MyService 是一个简单的 gRPC 服务，用于处理请求。
+service MyService {
+  rpc SayHello (HelloRequest) returns (HelloResponse) {
+    option (google.api.http) = {      // 添加HTTP映射
+      post: "/api/v1/hello"           // HTTP POST方法
+      body: "*"                       // 使用整个请求消息作为HTTP请求体
+    };
+  };
+  rpc SayGoodby (GoodbyRequest) returns (GoodbyResponse);
+}
+
+// 请求消息
+message HelloRequest {
+  // name 入参。
+  // 字段编号 1 表示优先级较高，且易于未来扩展。 
+  string name = 1;
+}
+
+// 响应消息
+message HelloResponse {
+  // message 出参。
+  // 字段编号 1 用于核心字段，保持简洁。
+  string message = 1;
+}
+
+// 请求消息
+message GoodbyRequest {
+  string name = 1;
+}
+
+// 响应消息
+message GoodbyResponse {
+  string message = 1;
+}
+
+// 通用错误消息
+message Error {
+  string code = 1;     // 错误代码
+  string message = 2;  // 错误描述
+  string details = 3;  // 错误详情
+}
